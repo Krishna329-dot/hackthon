@@ -1,0 +1,194 @@
+.auth-container {
+  min-height: calc(100vh - 80px); /* Adjust based on navbar height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 1rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-background-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.auth-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.15;
+}
+
+.auth-glow-1 {
+  background: var(--primary);
+  top: -10%;
+  left: -10%;
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+.auth-glow-2 {
+  background: var(--secondary);
+  bottom: -10%;
+  right: -10%;
+  animation: float 10s ease-in-out infinite alternate-reverse;
+}
+
+.auth-card-wrapper {
+  width: 100%;
+  max-width: 480px;
+  z-index: 10;
+}
+
+.auth-card {
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon animated border effect built-in */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+  background-size: 200% 100%;
+  animation: gradientFlow 3s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.auth-icon-container {
+  width: 72px;
+  height: 72px;
+  background: rgba(255, 45, 85, 0.1);
+  border: 1px solid rgba(255, 45, 85, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255, 45, 85, 0.2);
+}
+
+.auth-header.text-center {
+  margin-bottom: 2rem;
+}
+
+.auth-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.text-muted {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.register-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.5s ease, transform 0.5s ease;
+}
+
+.register-fields.hidden {
+  max-height: 0;
+  opacity: 0;
+  transform: scaleY(0.9);
+  pointer-events: none;
+}
+
+.register-fields.visible {
+  max-height: 500px;
+  opacity: 1;
+  transform: scaleY(1);
+  pointer-events: auto;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.input-field.icon-padding {
+  padding-left: 3rem;
+}
+
+.input-field:focus + .input-icon,
+.input-with-icon:focus-within .input-icon {
+  color: var(--primary);
+}
+
+.forgot-password {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  color: white;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Auth card mode themes */
+.is-login {
+  border-left-color: rgba(255, 45, 85, 0.4);
+}
+
+.is-register {
+  border-left-color: rgba(56, 189, 248, 0.4);
+}
+
+.is-register .auth-icon-container {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.is-register .auth-icon-container .text-primary {
+  color: #38bdf8 !important;
+}
+
+.is-register .auth-card::before {
+  background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+}

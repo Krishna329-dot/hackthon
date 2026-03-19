@@ -1,0 +1,176 @@
+.voice-assistant-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.floating-voice-btn {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-voice-btn.hidden {
+  display: none;
+}
+
+.floating-voice-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+}
+
+.hover-pulse {
+  animation: bg-pulse 3s infinite;
+}
+
+@keyframes bg-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(56, 189, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+/* Expanded Window */
+.voice-window {
+  width: 320px;
+  height: 350px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.voice-header {
+  padding: 1rem 1.5rem;
+  background: rgba(56, 189, 248, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voice-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.voice-title h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.status-connecting {
+  font-size: 0.8rem;
+  color: #f59e0b;
+}
+
+.status-offline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Voice Body */
+.voice-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.connect-prompt {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.connect-prompt p {
+  color: var(--text-muted);
+}
+
+.livekit-provider-wrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.visualizer-container {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.app-visualizer {
+  height: 60px;
+  width: 100%;
+  color: var(--secondary);
+}
+
+/* Livekit Control Bar Overrides */
+.lk-control-bar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.lk-button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 50% !important;
+  transition: all 0.3s !important;
+}
+
+.lk-button:hover {
+  background: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+}
+
+.lk-button-group {
+  gap: 1rem !important;
+}
+
+.error-toast {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}

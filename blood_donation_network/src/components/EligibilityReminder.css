@@ -1,0 +1,211 @@
+.eligibility-widget {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.widget-card {
+  padding: 1.5rem;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  border-left: 4px solid var(--primary);
+}
+
+.widget-card.eligible-theme {
+  border-left-color: var(--success);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.widget-card.countdown-theme {
+  border-left-color: var(--warning);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.widget-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.demo-toggle-btn {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  opacity: 0.7;
+}
+
+.demo-toggle-btn:hover {
+  opacity: 1;
+}
+
+.widget-body {
+  margin-bottom: 1.5rem;
+}
+
+/* Countdown Styles */
+.countdown-section {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.countdown-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid rgba(245, 158, 11, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.1);
+}
+
+.countdown-circle::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 4px solid var(--warning);
+  border-top-color: transparent;
+  transform: rotate(45deg);
+}
+
+.countdown-number {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.countdown-info {
+  flex: 1;
+}
+
+.countdown-info h4 {
+  color: var(--warning);
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.countdown-info p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Eligible Styles */
+.eligible-section {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(34, 197, 94, 0.1);
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(34, 197, 94, 0.3);
+}
+
+.eligible-icon-wrapper {
+  background: rgba(34, 197, 94, 0.15);
+  padding: 1rem;
+  border-radius: 50%;
+}
+
+.eligible-info {
+  flex: 1;
+}
+
+.eligible-info h4 {
+  font-size: 1.35rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.eligible-info p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Health Tips Styles */
+.health-tips-section {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #3b82f6;
+}
+
+.tips-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tips-header h5 {
+  margin: 0;
+  font-size: 1rem;
+  color: #eff6ff;
+}
+
+.tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.tip-bullet {
+  width: 6px;
+  height: 6px;
+  background: #3b82f6;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .countdown-section, .eligible-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .countdown-info .progress-bar-container {
+    margin: 1rem auto 0;
+  }
+}
